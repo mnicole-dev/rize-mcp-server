@@ -300,7 +300,7 @@ server.tool(
 
     const data = (await gql(
       `mutation($input: StartSessionTimerInput!) {
-        startSessionTimer(input: $input) { session { id type title startTime } errors }
+        startSessionTimer(input: $input) { session { id type title startTime } }
       }`,
       { input },
     )) as { startSessionTimer: { session: { id: string; type: string; title: string | null; startTime: string }; errors: string[] | null } };
@@ -317,7 +317,7 @@ server.tool(
   async () => {
     const data = (await gql(
       `mutation($input: StopSessionTimerInput!) {
-        stopSessionTimer(input: $input) { session { id type title startTime endTime } errors }
+        stopSessionTimer(input: $input) { session { id type title startTime endTime } }
       }`,
       { input: {} },
     )) as { stopSessionTimer: { session: { id: string; type: string; title: string | null; startTime: string; endTime: string } } };
@@ -333,7 +333,7 @@ server.tool(
   async ({ length }) => {
     const data = (await gql(
       `mutation($input: ExtendCurrentSessionInput!) {
-        extendCurrentSession(input: $input) { session { id type endTime } errors }
+        extendCurrentSession(input: $input) { session { id type endTime } }
       }`,
       { input: { length } },
     )) as { extendCurrentSession: { session: { id: string; type: string; endTime: string } } };
@@ -363,7 +363,7 @@ server.tool(
 
     const data = (await gql(
       `mutation($input: CreateSessionInput!) {
-        createSession(input: $input) { session { id type title startTime endTime } errors }
+        createSession(input: $input) { session { id type title startTime endTime } }
       }`,
       { input: { args } },
     )) as { createSession: { session: { id: string; type: string; title: string | null; startTime: string; endTime: string } } };
@@ -393,7 +393,7 @@ server.tool(
 
     const data = (await gql(
       `mutation($input: UpdateSessionInput!) {
-        updateSession(input: $input) { session { id type title } errors }
+        updateSession(input: $input) { session { id type title } }
       }`,
       { input: { args } },
     )) as { updateSession: { session: { id: string; type: string; title: string | null } } };
@@ -408,7 +408,7 @@ server.tool(
   { id: z.string().describe('Session ID') },
   async ({ id }) => {
     await gql(
-      `mutation($input: DeleteSessionInput!) { deleteSession(input: $input) { session { id } errors } }`,
+      `mutation($input: DeleteSessionInput!) { deleteSession(input: $input) { session { id } } }`,
       { input: { id } },
     );
     return textResult(`Session ${id} deleted.`);
@@ -488,7 +488,7 @@ server.tool(
     if (params.clientName) args['clientName'] = params.clientName;
 
     const data = (await gql(
-      `mutation($input: CreateProjectInput!) { createProject(input: $input) { project { id name } errors } }`,
+      `mutation($input: CreateProjectInput!) { createProject(input: $input) { project { id name } } }`,
       { input: { args } },
     )) as { createProject: { project: { id: string; name: string } } };
     return textResult(`Project created: **${data.createProject.project.name}** (id: ${data.createProject.project.id})`);
@@ -519,7 +519,7 @@ server.tool(
     if (params.timeBudgetInterval) args['timeBudgetInterval'] = params.timeBudgetInterval;
 
     const data = (await gql(
-      `mutation($input: UpdateProjectInput!) { updateProject(input: $input) { project { id name } errors } }`,
+      `mutation($input: UpdateProjectInput!) { updateProject(input: $input) { project { id name } } }`,
       { input: { args } },
     )) as { updateProject: { project: { id: string; name: string } } };
     return textResult(`Project updated: **${data.updateProject.project.name}** (id: ${data.updateProject.project.id})`);
@@ -532,7 +532,7 @@ server.tool(
   { id: z.string().describe('Project ID') },
   async ({ id }) => {
     await gql(
-      `mutation($input: DeleteProjectInput!) { deleteProject(input: $input) { project { id } errors } }`,
+      `mutation($input: DeleteProjectInput!) { deleteProject(input: $input) { project { id } } }`,
       { input: { id } },
     );
     return textResult(`Project ${id} deleted.`);
@@ -596,7 +596,7 @@ server.tool(
     if (params.timeBudgetInterval) args['timeBudgetInterval'] = params.timeBudgetInterval;
 
     const data = (await gql(
-      `mutation($input: CreateTaskInput!) { createTask(input: $input) { task { id name } errors } }`,
+      `mutation($input: CreateTaskInput!) { createTask(input: $input) { task { id name } } }`,
       { input: { args } },
     )) as { createTask: { task: { id: string; name: string } } };
     return textResult(`Task created: **${data.createTask.task.name}** (id: ${data.createTask.task.id})`);
@@ -627,7 +627,7 @@ server.tool(
     if (params.assigneeEmail) args['assigneeEmail'] = params.assigneeEmail;
 
     const data = (await gql(
-      `mutation($input: UpdateTaskInput!) { updateTask(input: $input) { task { id name } errors } }`,
+      `mutation($input: UpdateTaskInput!) { updateTask(input: $input) { task { id name } } }`,
       { input: { args } },
     )) as { updateTask: { task: { id: string; name: string } } };
     return textResult(`Task updated: **${data.updateTask.task.name}** (id: ${data.updateTask.task.id})`);
@@ -640,7 +640,7 @@ server.tool(
   { id: z.string().describe('Task ID') },
   async ({ id }) => {
     await gql(
-      `mutation($input: DeleteTaskInput!) { deleteTask(input: $input) { task { id } errors } }`,
+      `mutation($input: DeleteTaskInput!) { deleteTask(input: $input) { task { id } } }`,
       { input: { id } },
     );
     return textResult(`Task ${id} deleted.`);
@@ -702,7 +702,7 @@ server.tool(
     if (params.timeBudgetInterval) args['timeBudgetInterval'] = params.timeBudgetInterval;
 
     const data = (await gql(
-      `mutation($input: CreateClientInput!) { createClient(input: $input) { client { id name } errors } }`,
+      `mutation($input: CreateClientInput!) { createClient(input: $input) { client { id name } } }`,
       { input: { args } },
     )) as { createClient: { client: { id: string; name: string } } };
     return textResult(`Client created: **${data.createClient.client.name}** (id: ${data.createClient.client.id})`);
@@ -731,7 +731,7 @@ server.tool(
     if (params.keywords) args['keywords'] = params.keywords;
 
     const data = (await gql(
-      `mutation($input: UpdateClientInput!) { updateClient(input: $input) { client { id name } errors } }`,
+      `mutation($input: UpdateClientInput!) { updateClient(input: $input) { client { id name } } }`,
       { input: { args } },
     )) as { updateClient: { client: { id: string; name: string } } };
     return textResult(`Client updated: **${data.updateClient.client.name}** (id: ${data.updateClient.client.id})`);
@@ -744,7 +744,7 @@ server.tool(
   { id: z.string().describe('Client ID') },
   async ({ id }) => {
     await gql(
-      `mutation($input: DeleteClientInput!) { deleteClient(input: $input) { client { id } errors } }`,
+      `mutation($input: DeleteClientInput!) { deleteClient(input: $input) { client { id } } }`,
       { input: { id } },
     );
     return textResult(`Client ${id} deleted.`);
@@ -801,7 +801,7 @@ server.tool(
 
     const data = (await gql(
       `mutation($input: CreateProjectTimeEntryInput!) {
-        createProjectTimeEntry(input: $input) { timeEntry { id duration project { name } } errors }
+        createProjectTimeEntry(input: $input) { timeEntry { id duration project { name } } }
       }`,
       { input },
     )) as { createProjectTimeEntry: { timeEntry: { id: string; duration: number; project: { name: string } } } };
@@ -816,7 +816,7 @@ server.tool(
   { id: z.string().describe('Time entry ID') },
   async ({ id }) => {
     await gql(
-      `mutation($input: DeleteProjectTimeEntryInput!) { deleteProjectTimeEntry(input: $input) { timeEntry { id } errors } }`,
+      `mutation($input: DeleteProjectTimeEntryInput!) { deleteProjectTimeEntry(input: $input) { timeEntry { id } } }`,
       { input: { id } },
     );
     return textResult(`Project time entry ${id} deleted.`);
@@ -873,7 +873,7 @@ server.tool(
 
     const data = (await gql(
       `mutation($input: CreateTaskTimeEntryInput!) {
-        createTaskTimeEntry(input: $input) { timeEntry { id duration task { name } } errors }
+        createTaskTimeEntry(input: $input) { timeEntry { id duration task { name } } }
       }`,
       { input },
     )) as { createTaskTimeEntry: { timeEntry: { id: string; duration: number; task: { name: string } } } };
@@ -888,7 +888,7 @@ server.tool(
   { id: z.string().describe('Time entry ID') },
   async ({ id }) => {
     await gql(
-      `mutation($input: DeleteTaskTimeEntryInput!) { deleteTaskTimeEntry(input: $input) { timeEntry { id } errors } }`,
+      `mutation($input: DeleteTaskTimeEntryInput!) { deleteTaskTimeEntry(input: $input) { timeEntry { id } } }`,
       { input: { id } },
     );
     return textResult(`Task time entry ${id} deleted.`);
@@ -945,7 +945,7 @@ server.tool(
 
     const data = (await gql(
       `mutation($input: CreateClientTimeEntryInput!) {
-        createClientTimeEntry(input: $input) { timeEntry { id duration client { name } } errors }
+        createClientTimeEntry(input: $input) { timeEntry { id duration client { name } } }
       }`,
       { input },
     )) as { createClientTimeEntry: { timeEntry: { id: string; duration: number; client: { name: string } } } };
@@ -960,7 +960,7 @@ server.tool(
   { id: z.string().describe('Time entry ID') },
   async ({ id }) => {
     await gql(
-      `mutation($input: DeleteClientTimeEntryInput!) { deleteClientTimeEntry(input: $input) { timeEntry { id } errors } }`,
+      `mutation($input: DeleteClientTimeEntryInput!) { deleteClientTimeEntry(input: $input) { timeEntry { id } } }`,
       { input: { id } },
     );
     return textResult(`Client time entry ${id} deleted.`);
